@@ -1,0 +1,4 @@
+node_modules
+dist
+# copias de seguridad con datos personales
+carga-20*.json

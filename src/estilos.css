@@ -1,0 +1,126 @@
+@font-face { font-family: Fira; font-weight: 400; font-display: swap; src: url(./fuentes/FiraSans-Regular.woff2) }
+@font-face { font-family: Fira; font-weight: 600; font-display: swap; src: url(./fuentes/FiraSans-SemiBold.woff2) }
+@font-face { font-family: Fira; font-weight: 800; font-display: swap; src: url(./fuentes/FiraSans-ExtraBold.woff2) }
+/* Los colores vivos son los de los discos olímpicos y solo indican discos, niveles o estado */
+:root {
+  color-scheme: dark;
+  --piso: #10151c; --claro: #1c242e; --tinta: #eef2f5; --acero: #a3b0bc; --raya: #2f3a46;
+  --rojo: #e5453f; --azul: #4a8cf5; --amarillo: #f2b705; --verde: #25a35a; --blanco: #f7f7f5;
+  font: 400 1rem/1.45 Fira, system-ui, sans-serif; color: var(--tinta); background: var(--piso);
+  font-variant-numeric: tabular-nums; -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+button, input, select { font: inherit; color: inherit }
+button { cursor: pointer; border: 0; background: none; touch-action: manipulation }
+button:disabled { cursor: default; opacity: .4 }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px }
+p { margin: 0; text-wrap: pretty }
+b { font-weight: 600 }
+h1 { font-size: 2rem; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; margin: .5rem 0 0 }
+h2 { font-size: 1.2rem; line-height: 1.25; font-weight: 600; margin: 1rem 0 0 }
+main { max-width: 34rem; margin: 0 auto; padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(6.5rem + env(safe-area-inset-bottom)); display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem }
+
+.principal, .secundario { width: 100%; min-height: 3.25rem; padding: .5rem 1rem; border-radius: 8px; font-weight: 600; text-align: center }
+.principal { background: var(--tinta); color: var(--piso) }
+.principal:active { background: #c9d3db }
+.peligro { background: #c62d2d; color: #fff }
+.secundario { border: 1.5px solid var(--tinta) }
+.secundario:active { background: #27313d }
+.suave { min-height: 2.75rem; padding: 0; color: var(--acero); font-weight: 600; text-decoration: underline; text-underline-offset: 4px }
+.rojo, .error { color: #ff8a80 }
+.nota, .meta { color: var(--acero); font-size: .9rem }
+.vacio { padding: 1rem 0; color: var(--acero) }
+.aviso { padding: .75rem 1rem; background: #3b3112; color: #ffe08a; border-radius: 8px }
+.dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .75rem }
+label { font-size: .9rem; color: var(--acero) }
+.campo { display: grid; gap: .25rem }
+.texto, select { width: 100%; min-height: 3rem; padding: 0 .75rem; border: 1.5px solid #6b7986; border-radius: 8px; background: var(--claro); font-size: 1rem; color: var(--tinta) }
+.numero { width: 100%; min-width: 0; height: 3rem; border: 1.5px solid #6b7986; border-radius: 8px; background: var(--claro); text-align: center; font-size: 1.2rem; font-weight: 600; color: var(--tinta) }
+::placeholder { color: #93a0ac; font-weight: 400; opacity: 1 }
+
+.pestanas { position: fixed; inset: auto 0 0; display: flex; justify-content: center; background: var(--claro); border-top: 1px solid var(--raya); padding-bottom: env(safe-area-inset-bottom) }
+.pestanas button { flex: 1; max-width: 8.5rem; padding: .5rem 0 .45rem; font-size: .8rem; color: var(--acero); display: grid; justify-items: center; gap: .1rem }
+.pestanas svg, .marca svg { width: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.pestanas [aria-current] { color: var(--tinta); font-weight: 600; box-shadow: inset 0 3px var(--tinta) }
+
+.destacada { background: var(--claro); border-radius: 14px; padding: 1.25rem; display: grid; gap: 1rem }
+.destacada h2 { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em }
+.destacada > svg { display: block; width: 100%; max-height: 17rem }
+.destacada path { stroke: var(--claro); stroke-width: 1 }
+.destacada ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem }
+.destacada li { display: flex; justify-content: space-between; gap: 1rem }
+.destacada li b { white-space: nowrap }
+
+.lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--raya) }
+.lista li { border-bottom: 1px solid var(--raya) }
+.lista button, .quieta li { width: 100%; min-height: 3.25rem; padding: .5rem 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .1rem 1rem; text-align: left }
+.lista span { color: var(--acero) }
+
+.cabeza { display: grid; justify-items: start }
+.cabeza h1 { margin: 0 }
+.cabeza p { color: var(--acero) }
+.ejercicio { padding: 1rem 0 .25rem; border-top: 1px solid var(--raya); display: grid; gap: .5rem }
+.ejercicio h2 { margin: 0 }
+.sube { font-weight: 600; color: #5fd08d }
+.barra { display: grid; grid-template-columns: 11rem 1fr; align-items: center; gap: .75rem }
+.barra svg { width: 100% }
+.barra p { font-size: .95rem }
+.series { display: grid; gap: .4rem }
+.fila { display: grid; grid-template-columns: 2.4rem minmax(4.2rem, 1fr) 4.6rem 4rem 3rem; gap: .5rem; align-items: center }
+.fila span { color: var(--acero); white-space: nowrap }
+.titulos { font-size: .85rem }
+.titulos span:nth-child(3), .titulos span:nth-child(4) { text-align: center }
+.marca { height: 3rem; border: 1.5px solid var(--tinta); border-radius: 8px; display: grid; place-items: center }
+.marca svg { stroke-width: 3 }
+.hecha .marca { background: #1b7f45; border-color: #1b7f45; color: #fff }
+.hecha .numero { background: #173d29; border-color: transparent }
+.acciones { display: flex; gap: 1.5rem }
+.cuatro { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem }
+.cuatro label { font-size: .8rem; display: grid; gap: .2rem }
+.con-descanso { padding-bottom: calc(8rem + env(safe-area-inset-bottom)) }
+.descanso { position: fixed; inset: auto 0 0; background: #2a3542; color: #fff; padding: .6rem max(1rem, calc(50vw - 16rem)) calc(.6rem + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: .5rem }
+.descanso p { flex: 1 }
+.descanso p b { font-size: 1.5rem; margin-left: .35rem }
+.descanso p b:only-child { font-size: 1.1rem; margin: 0 }
+.descanso button { min-height: 2.9rem; padding: 0 .9rem; border: 1.5px solid #6b7986; border-radius: 8px; font-weight: 600 }
+.descanso :focus-visible { outline-color: #fff }
+
+.resumen dl { display: grid; gap: .25rem; margin: 1rem 0 }
+.resumen dl div { display: flex; justify-content: space-between; align-items: baseline }
+.resumen dd { margin: 0; font-size: 2.2rem; font-weight: 800; letter-spacing: -.02em }
+
+.mapa { background: var(--claro); border-radius: 14px; padding: 1.25rem .5rem }
+.mapa svg { display: block; width: 100%; max-height: 27rem }
+.mapa path:not(:first-child) { cursor: pointer; stroke: var(--claro); stroke-width: 1 }
+.niveles i { flex-basis: 100%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; margin: .2rem 0 .3rem }
+.niveles u { height: 8px; background: #36424f; border-radius: 2px; overflow: hidden }
+.niveles s { display: block; height: 100% }
+
+.linea { margin: 0; background: var(--claro); border-radius: 14px; padding: 1rem }
+.linea b { font-size: 1.5rem; font-weight: 800 }
+.linea span { color: var(--acero); font-size: .9rem }
+.linea svg { display: block; width: 100%; touch-action: pan-y }
+.extremos { display: flex; justify-content: space-between }
+.peso { display: grid; grid-template-columns: 6rem 1fr; gap: .75rem; align-items: center }
+.archivo { display: grid; place-items: center; font-size: 1rem; color: var(--tinta); cursor: pointer; position: relative }
+.archivo input { position: absolute; inset: 0; opacity: 0; cursor: pointer }
+.archivo:focus-within { outline: 3px solid var(--azul); outline-offset: 2px }
+
+.hoja { border: 0; padding: 0; width: 100%; max-width: 34rem; max-height: 85dvh; margin: auto auto 0; border-radius: 14px 14px 0 0; background: #18202a; color: inherit }
+.hoja::backdrop { background: rgb(0 0 0 / .65) }
+.hoja-dentro { padding: 1rem 1rem calc(1.25rem + env(safe-area-inset-bottom)); display: grid; gap: .75rem }
+.hoja header { display: flex; justify-content: space-between; align-items: center }
+.hoja h2 { margin: 0; font-size: 1.4rem; font-weight: 800 }
+.crear { display: grid; gap: .75rem }
+.crear label { display: grid; gap: .25rem }
+@media (prefers-reduced-motion: no-preference) {
+  .hoja[open] { animation: subir .18s ease-out }
+  @keyframes subir { from { transform: translateY(2rem); opacity: 0 } }
+}
+@media (min-width: 40rem) { .hoja { margin: auto; border-radius: 14px } }
+@media (max-width: 22.4rem) {
+  .fila { grid-template-columns: 1.2rem minmax(0, 1fr) 4rem 3.2rem 2.9rem; gap: .4rem; font-size: .9rem }
+  .titulos span:first-child { visibility: hidden }
+  .barra { grid-template-columns: 8rem 1fr }
+}
