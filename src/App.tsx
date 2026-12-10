@@ -8,6 +8,7 @@ import EditarSesion from './pantallas/EditarSesion'
 import EditarRutina from './pantallas/EditarRutina'
 import Musculos from './pantallas/Musculos'
 import Progreso from './pantallas/Progreso'
+import Comida from './pantallas/Comida'
 import Datos from './pantallas/Datos'
 import Resumen from './pantallas/Resumen'
 
@@ -16,6 +17,7 @@ export type Vista = { en: 'inicio' } | { en: 'sesion' | 'rutina' | 'resumen'; id
 
 const PESTANAS = [
   ['entrenar', 'Entrenar', 'M2 12h20M6 6v12M18 6v12M3 9v6M21 9v6'],
+  ['comida', 'Comida', 'M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7M17 14c-2 0-3-2-3-5.500S15 3 17 3z'],
   ['musculos', 'Músculos', 'M12 3a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5M5 10c4 1 10 1 14 0M9 10.8V21M15 10.8V21M9 15h6'],
   ['progreso', 'Progreso', 'M3 20h18M4 15l5-5 4 3 7-8'],
   ['datos', 'Datos', 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4'],
@@ -63,6 +65,7 @@ export default function App() {
     <>
       <main>
         {pestana === 'entrenar' && <Entrenar todo={todo} ir={ir} />}
+        {pestana === 'comida' && <Comida todo={todo} />}
         {pestana === 'musculos' && <Musculos todo={todo} />}
         {pestana === 'progreso' && <Progreso todo={todo} ir={ir} />}
         {pestana === 'datos' && <Datos todo={todo} />}

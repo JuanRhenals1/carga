@@ -124,3 +124,24 @@ label { font-size: .9rem; color: var(--acero) }
   .titulos span:first-child { visibility: hidden }
   .barra { grid-template-columns: 8rem 1fr }
 }
+
+h3 { margin: .25rem 0 -.25rem; font-size: 1rem; font-weight: 600; color: var(--acero) }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; align-items: end }
+.secundario[aria-pressed=true] { background: var(--tinta); color: var(--piso) }
+.dias { display: grid; grid-template-columns: 3rem 1fr 3rem; align-items: center; text-align: center }
+.dias .secundario { min-height: 2.75rem; padding: 0; font-size: 1.4rem; border-color: var(--raya) }
+.total { display: grid; gap: .5rem }
+.total strong { font-size: 2.6rem; line-height: 1; font-weight: 800; letter-spacing: -.02em }
+.total u, .macros u { display: block; background: #36424f; border-radius: 3px; overflow: hidden; height: 12px }
+.macros u { height: 6px; margin-top: .3rem }
+.total s, .macros s { display: block; height: 100%; background: var(--tinta) }
+.macros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem }
+.macros span { display: block; font-size: .82rem; color: var(--acero) }
+.macros small { font-weight: 400; font-size: .82rem; color: var(--acero); white-space: nowrap }
+.destacada .suave { justify-self: start }
+.aviso { display: grid; gap: .75rem }
+.momento header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .4rem }
+.momento header span { color: var(--acero) }
+.con-borrar { display: flex; gap: 1rem }
+.lista .borrar { width: auto; justify-content: flex-end }
+.lista button > b { min-width: 0 }

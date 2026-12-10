@@ -1,6 +1,6 @@
 # Carga
 
-Registro personal de gimnasio. React + TypeScript, instalable en el celular y con uso sin conexión.
+Registro personal de gimnasio y alimentación. React + TypeScript, instalable en el celular y con uso sin conexión.
 Los datos viven en el navegador (IndexedDB); no hay servidor.
 
 ## Usarla en el celular
@@ -27,6 +27,8 @@ Para ver la app con datos, restaura `datos-de-ejemplo.json` desde Datos. Reempla
 
 - `src/catalogo.ts`: ejercicios, rutinas iniciales y umbrales de nivel
 - `src/calculos.ts`: máximo estimado, niveles, récords, sugerencia de peso, discos
+- `src/alimentos.ts`: alimentos (valores aproximados por 100 g) y comidas frecuentes iniciales
+- `src/nutricion.ts`: meta diaria (Mifflin-St Jeor) y ajuste según el peso
 - `src/db.ts`: tablas y copias de seguridad
 - `src/pantallas/`: una pantalla por archivo
 

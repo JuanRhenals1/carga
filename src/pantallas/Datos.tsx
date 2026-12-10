@@ -19,7 +19,7 @@ export default function Datos({ todo }: { todo: Todo }) {
     <>
       <h1>Datos</h1>
       <h2>Copia de seguridad</h2>
-      <p>Todo se guarda solo en este dispositivo: {todo.sesiones.length} sesiones y {todo.pesos.length} registros de peso. Descarga una copia de vez en cuando, sobre todo antes de cambiar de celular.</p>
+      <p>Todo se guarda solo en este dispositivo: {todo.sesiones.length} sesiones, {todo.pesos.length} registros de peso y tus comidas. Descarga una copia de vez en cuando, sobre todo antes de cambiar de celular.</p>
       <button className="principal" onClick={guardar}>Descargar copia</button>
       <label className="secundario archivo">Restaurar copia
         <input type="file" accept="application/json,.json" onChange={async e => {

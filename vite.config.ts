@@ -8,12 +8,13 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'prompt', // no recarga la app a mitad de un entrenamiento
-      injectRegister: 'auto',
+      // La versión nueva se activa sola y se ve al abrir la app otra vez; nunca recarga a mitad de un entrenamiento
+      registerType: 'autoUpdate',
+      injectRegister: 'script',
       includeAssets: ['icono-180.png', 'icono.svg'],
-      workbox: { globPatterns: ['**/*.{js,css,html,woff2,png,svg}'] },
+      workbox: { skipWaiting: true, clientsClaim: true, globPatterns: ['**/*.{js,css,html,woff2,png,svg}'] },
       manifest: {
-        name: 'Carga', short_name: 'Carga', lang: 'es', description: 'Registro personal de gimnasio',
+        name: 'Carga', short_name: 'Carga', lang: 'es', description: 'Registro personal de gimnasio y alimentación',
         start_url: './', scope: './', display: 'standalone',
         background_color: '#10151c', theme_color: '#10151c',
         icons: [
